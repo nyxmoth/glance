@@ -1,0 +1,9 @@
+{
+  "id": "glance",
+  "name": "Glance Translate",
+  "type": "widget",
+  "icon": "translate",
+  "component": "GlanceWidget.qml",
+  "settings": "GlanceSettings.qml",
+  "permissions": ["settings_read", "settings_write"]
+}
