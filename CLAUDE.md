@@ -1,64 +1,70 @@
-# Glance
+# Glance Translate — DMS Plugin
 
-划词翻译应用 — Rust + GTK4 + Layer Shell。
+A DankMaterialShell (DMS) bar widget plugin for translating text, built with QML/JavaScript on Quickshell runtime. Uses translate-shell CLI for multi-engine translation with auto source-language detection.
+
+## Architecture
+
+- Pure QML/JS — no Rust backend (ADR 0001)
+- DMS plugin lives in `plugin/` directory (new, to be created)
+- Existing Rust code in `src/` is the legacy standalone app — NOT carried forward
+- Translation backend: `trans` CLI (translate-shell)
+- Selection reading: `wl-paste --primary -n`
+
+## Key Files to Read First
+
+- `CONTEXT.md` — domain glossary and relationships
+- `docs/prd/2025-05-10-glance-translate-dms-plugin.md` — full PRD with implementation decisions
+- `docs/adr/0001-pure-qml-no-rust.md` — why we chose QML over Rust
+
+## DMS Plugin API Quick Reference
+
+```qml
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import qs.Common            // Theme, DankIcon, StyledText
+import qs.Services          // ToastService, SessionData
+import qs.Modules.Plugins   // PluginComponent, PluginSettings, PopoutComponent
+```
+
+- PluginComponent: bar widget with popout support
+- PopoutComponent: floating panel with header + close button
+- Process + SplitParser: run CLI commands, capture stdout/stderr
+- PluginSettings + StringSetting: persistent user configuration
+- pluginData: auto-synced settings object
+
+## DMS IPC Commands
+
+```bash
+dms ipc call plugins reload glance    # hot-reload plugin
+dms ipc call plugins list             # list all plugins
+dms ipc call widget toggle glance     # toggle popout via CLI
+```
+
+## Commands
+
+- No build step — QML is interpreted at runtime
+- Test: `dms ipc call plugins reload glance` then click bar icon
+- No automated unit testing — all QA is manual
+
+## Conventions
+
+- All UI text in English for international audience
+- Use Theme.* tokens for all colors/spacing/typography — NO hardcoded colors
+- plugin.json id: "glance"
+- layerNamespacePlugin: "glance-translate"
+
+## Issue Tracker
+
+Linear (managed by Hermes Agent via GraphQL API). Issues: HER-52 through HER-57.
 
 ## Agent Skills
 
 ### Issue Tracker
-We use Linear for issue tracking. Hermes Agent manages issues via GraphQL API.
+Type: Linear. CLI: Hermes Agent (GraphQL API).
 
 ### Triage Labels
-- needs-triage: Maintainer needs to evaluate
-- needs-info: Waiting on reporter
-- ready-for-agent: Fully specified, AFK-ready
-- ready-for-human: Needs human implementation
-- wontfix: Will not be actioned
+- needs-triage, needs-info, ready-for-agent, ready-for-human, wontfix
 
 ### Domain Docs
-Single-context layout:
-- CONTEXT.md at repo root — project domain language and glossary
-- docs/adr/ — Architecture Decision Records
-
-<!-- gitnexus:start -->
-# GitNexus — Code Intelligence
-
-This project is indexed by GitNexus as **glance** (408 symbols, 976 relationships, 35 execution flows). Use the GitNexus MCP tools to understand code, assess impact, and navigate safely.
-
-> If any GitNexus tool warns the index is stale, run `npx gitnexus analyze` in terminal first.
-
-## Always Do
-
-- **MUST run impact analysis before editing any symbol.** Before modifying a function, class, or method, run `gitnexus_impact({target: "symbolName", direction: "upstream"})` and report the blast radius (direct callers, affected processes, risk level) to the user.
-- **MUST run `gitnexus_detect_changes()` before committing** to verify your changes only affect expected symbols and execution flows.
-- **MUST warn the user** if impact analysis returns HIGH or CRITICAL risk before proceeding with edits.
-- When exploring unfamiliar code, use `gitnexus_query({query: "concept"})` to find execution flows instead of grepping. It returns process-grouped results ranked by relevance.
-- When you need full context on a specific symbol — callers, callees, which execution flows it participates in — use `gitnexus_context({name: "symbolName"})`.
-
-## Never Do
-
-- NEVER edit a function, class, or method without first running `gitnexus_impact` on it.
-- NEVER ignore HIGH or CRITICAL risk warnings from impact analysis.
-- NEVER rename symbols with find-and-replace — use `gitnexus_rename` which understands the call graph.
-- NEVER commit changes without running `gitnexus_detect_changes()` to check affected scope.
-
-## Resources
-
-| Resource | Use for |
-|----------|---------|
-| `gitnexus://repo/glance/context` | Codebase overview, check index freshness |
-| `gitnexus://repo/glance/clusters` | All functional areas |
-| `gitnexus://repo/glance/processes` | All execution flows |
-| `gitnexus://repo/glance/process/{name}` | Step-by-step execution trace |
-
-## CLI
-
-| Task | Read this skill file |
-|------|---------------------|
-| Understand architecture / "How does X work?" | `.claude/skills/gitnexus/gitnexus-exploring/SKILL.md` |
-| Blast radius / "What breaks if I change X?" | `.claude/skills/gitnexus/gitnexus-impact-analysis/SKILL.md` |
-| Trace bugs / "Why is X failing?" | `.claude/skills/gitnexus/gitnexus-debugging/SKILL.md` |
-| Rename / extract / split / refactor | `.claude/skills/gitnexus/gitnexus-refactoring/SKILL.md` |
-| Tools, resources, schema reference | `.claude/skills/gitnexus/gitnexus-guide/SKILL.md` |
-| Index, status, clean, wiki CLI commands | `.claude/skills/gitnexus/gitnexus-cli/SKILL.md` |
-
-<!-- gitnexus:end -->
+Single-context: CONTEXT.md + docs/adr/
