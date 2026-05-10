@@ -30,6 +30,9 @@ PluginComponent {
 		property string errorText: ""
 		property bool _settingInput: false
 
+		property string targetLang: pluginData.targetLang || "zh-CN"
+		property string engine: pluginData.engine || "google"
+
 		SelectionReader { id: selectionReader }
 		TranslationEngine { id: translationEngine }
 
@@ -38,7 +41,7 @@ PluginComponent {
 			popout.translating = true
 			popout.errorText = ""
 			popout.resultText = ""
-			translationEngine.translate(text, "zh-CN", "google", function(res) {
+			translationEngine.translate(text, popout.targetLang, popout.engine, function(res) {
 				popout.translating = false
 				if (res.error) {
 					popout.errorText = res.error
