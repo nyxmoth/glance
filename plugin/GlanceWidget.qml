@@ -31,11 +31,15 @@ PluginComponent {
 
 	horizontalBarPill: DankIcon {
 		name: "translate"
+		size: Theme.iconSize
+		color: Theme.primary
 	}
 
 	verticalBarPill: DankIcon {
 		name: "translate"
-		anchors.centerIn: parent
+		size: Theme.iconSize
+		color: Theme.primary
+		anchors.horizontalCenter: parent.horizontalCenter
 	}
 
 	popoutContent: PopoutComponent {
