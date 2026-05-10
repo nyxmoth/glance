@@ -1,6 +1,8 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import qs.Common
+import qs.Services
 import qs.Modules.Plugins
 
 PluginComponent {
@@ -9,6 +11,23 @@ PluginComponent {
 	layerNamespacePlugin: "glance-translate"
 	popoutWidth: 400
 	popoutHeight: 300
+
+	Component.onCompleted: {
+		depCheck.running = true
+	}
+
+	Process {
+		id: depCheck
+		command: ["which", "trans"]
+		onExited: function(code) {
+			if (code !== 0) {
+				ToastService.showError(
+					"Glance: translate-shell not installed",
+					"Install with: sudo apt install translate-shell"
+				)
+			}
+		}
+	}
 
 	horizontalBarPill: DankIcon {
 		name: "translate"
@@ -91,20 +110,43 @@ PluginComponent {
 					}
 				}
 
-				Flickable {
-					id: resultFlickable
+				Column {
 					anchors.fill: parent
 					visible: !popout.translating && (popout.resultText.length > 0 || popout.errorText.length > 0)
-					clip: true
-					contentHeight: resultLabel.implicitHeight
-					contentWidth: width
+					spacing: Theme.padding / 2
 
-					StyledText {
-						id: resultLabel
-						text: popout.errorText.length > 0 ? popout.errorText : popout.resultText
-						color: popout.errorText.length > 0 ? Theme.error : Theme.foreground
-						wrapMode: Text.Wrap
-						width: resultFlickable.width
+					Flickable {
+						id: resultFlickable
+						width: parent.width
+						height: parent.height - copyButton.height - parent.spacing
+						clip: true
+						contentHeight: resultLabel.implicitHeight
+						contentWidth: width
+
+						StyledText {
+							id: resultLabel
+							text: popout.errorText.length > 0 ? popout.errorText : popout.resultText
+							color: popout.errorText.length > 0 ? Theme.error : Theme.foreground
+							wrapMode: Text.Wrap
+							width: resultFlickable.width
+						}
+					}
+
+					DankIcon {
+						id: copyButton
+						name: "content-copy"
+						visible: popout.resultText.length > 0
+						opacity: copyButton.visible ? (copyButtonArea.containsMouse ? 1.0 : 0.6) : 0
+
+						MouseArea {
+							id: copyButtonArea
+							anchors.fill: parent
+							hoverEnabled: true
+							cursorShape: Qt.PointingHandCursor
+							onClicked: Quickshell.execDetached(["wl-copy", popout.resultText])
+						}
+
+						Behavior on opacity { NumberAnimation { duration: 150 } }
 					}
 				}
 			}
