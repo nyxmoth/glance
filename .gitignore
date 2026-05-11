@@ -2,3 +2,5 @@
 .gitnexus
 *.deb
 skills-lock.json
+.agent/
+.claude/
