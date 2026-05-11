@@ -9,5 +9,6 @@
     "component": "./GlanceWidget.qml",
     "settings": "./GlanceSettings.qml",
     "icon": "translate",
+    "dependencies": ["trans", "wl-clipboard"],
     "permissions": ["settings_read", "settings_write"]
 }
