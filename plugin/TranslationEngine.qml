@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell.Io
 
-QtObject {
+Item {
 	id: root
 
 	function translate(text, targetLang, engine, callback) {

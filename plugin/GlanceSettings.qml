@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Common
+import qs.Widgets
 import qs.Modules.Plugins
 
 PluginSettings {
@@ -24,15 +25,16 @@ PluginSettings {
 	// Hotkey hint
 	Item {
 		width: parent.width
-		height: hotkeyHint.implicitHeight + Theme.padding * 2
+		height: hotkeyHint.implicitHeight + Theme.spacingM * 2
 
 		StyledText {
 			id: hotkeyHint
 			anchors.fill: parent
-			anchors.margins: Theme.padding
+			anchors.margins: Theme.spacingM
 			wrapMode: Text.Wrap
-			text: "💡 Keyboard shortcut: add to your niri config:\nbinds { Mod+T { spawn \"dms\" \"ipc\" \"call\" \"widget\" \"toggle\" \"glance\"; } }"
-			color: Theme.secondary
+			text: "Keyboard shortcut: add to your niri config:\nbinds { Mod+T { spawn \"dms\" \"ipc\" \"call\" \"widget\" \"toggle\" \"glance\"; } }"
+			color: Theme.surfaceText
+			font.pixelSize: Theme.fontSizeSmall
 		}
 	}
 }
