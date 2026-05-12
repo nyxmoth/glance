@@ -4,6 +4,8 @@ A DankMaterialShell bar widget for instant text translation.
 
 Select text on screen, click the translate icon in your bar, and get a side-by-side translation in a popout panel — no copy-paste needed.
 
+![Glance Translate Screenshot](docs/screenshot.png)
+
 ![DMS Plugin](https://img.shields.io/badge/DMS-Plugin-blue)
 ![Wayland](https://img.shields.io/badge/Wayland-native-green)
 
@@ -67,11 +69,16 @@ Replace `Mod+T` with your preferred shortcut.
 
 ## Usage
 
-1. Select text anywhere on screen
-2. Click the translate icon in the DMS bar (or press your hotkey)
-3. The popout panel opens with your selection auto-translated
-4. Edit the source text if needed — translation updates automatically
-5. Click the copy icon to copy either the source or the result
+**Just two steps:**
+
+1. **Select** — highlight any text on screen with your mouse
+2. **Translate** — click the 🌐 icon in the DMS bar, or press your keyboard shortcut
+
+That's it — the popout opens with your selection already translated. No copy-paste, no context switching.
+
+> 💡 You can also type or paste text directly into the source field. Translation updates automatically as you edit.
+
+> 📋 Click the copy icon next to either column to copy that text.
 
 ## Project Structure
 
