@@ -54,6 +54,7 @@ PluginComponent {
 			property bool translating: false
 			property string resultText: ""
 			property string errorText: ""
+			property string usedEngine: ""
 			property bool _settingInput: false
 			property string targetLang: pluginData.targetLang || "zh-CN"
 			property string engine: pluginData.engine || "google"
@@ -66,12 +67,14 @@ PluginComponent {
 				popout.translating = true
 				popout.errorText = ""
 				popout.resultText = ""
+				popout.usedEngine = ""
 				translationEngine.translate(text, popout.targetLang, popout.engine, function(res) {
 					popout.translating = false
 					if (res.error) {
 						popout.errorText = res.error
 					} else {
 						popout.resultText = res.result
+						popout.usedEngine = res.engine || ""
 					}
 				})
 			}
@@ -119,8 +122,8 @@ PluginComponent {
 								anchors.verticalCenter: parent.verticalCenter
 								name: "content_copy"
 								size: 14
-								color: Theme.onSurfaceVariant
-								opacity: copySrcArea.containsMouse ? 1.0 : 0.7
+								color: Theme.primary
+								opacity: copySrcArea.containsMouse ? 1.0 : 0.5
 
 								MouseArea {
 									id: copySrcArea
@@ -190,14 +193,26 @@ PluginComponent {
 								font.weight: Font.DemiBold
 							}
 
+							// Engine indicator (shown when fallback was used)
+							StyledText {
+								anchors.right: resultCopyIcon.left
+								anchors.rightMargin: 4
+								anchors.verticalCenter: parent.verticalCenter
+								text: popout.usedEngine
+								color: Theme.onSurfaceVariant
+								font.pixelSize: Theme.fontSizeSmall * 0.8
+								visible: popout.usedEngine.length > 0 && popout.usedEngine !== popout.engine && popout.resultText.length > 0
+							}
+
 							DankIcon {
+								id: resultCopyIcon
 								anchors.right: parent.right
 								anchors.verticalCenter: parent.verticalCenter
 								name: "content_copy"
 								size: 14
-								color: Theme.onSurfaceVariant
+								color: Theme.primary
 								visible: popout.resultText.length > 0
-								opacity: visible ? (copyResultArea.containsMouse ? 1.0 : 0.7) : 0
+								opacity: visible ? (copyResultArea.containsMouse ? 1.0 : 0.5) : 0
 
 								MouseArea {
 									id: copyResultArea
