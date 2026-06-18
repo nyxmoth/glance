@@ -7,7 +7,38 @@ Item {
 	// Free engines that don't require API keys, in fallback order
 	property var _fallbackEngines: ["google", "bing"]
 
+	// Normalize multi-line text for translation: join soft-wrapped lines within a
+	// paragraph into coherent sentences, preserve blank-line paragraph breaks.
+	// translate-shell's brief mode handles each \n as a separate source, which
+	// fragments soft-wrapped prose and mangles CRLF; feeding it \n\n-separated
+	// paragraphs yields coherent, well-structured translations.
+	function _normalizeText(text) {
+		if (!text) return ""
+		// 1. Unify line endings (CRLF / CR -> LF)
+		var t = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n")
+		// 2. Trim outer whitespace
+		t = t.replace(/^\s+/, "").replace(/\s+$/, "")
+		// 3. Split on blank-line paragraph breaks (2+ newlines)
+		var paragraphs = t.split(/\n{2,}/)
+		// 4. Within each paragraph: soft-wrap newline -> single space, collapse runs
+		var cleaned = []
+		for (var i = 0; i < paragraphs.length; i++) {
+			var p = paragraphs[i]
+				.replace(/[ \t]*\n[ \t]*/g, " ")
+				.replace(/[ \t]{2,}/g, " ")
+				.replace(/^\s+/, "").replace(/\s+$/, "")
+			if (p.length > 0) cleaned.push(p)
+		}
+		// 5. Rejoin paragraphs with a blank line
+		return cleaned.join("\n\n")
+	}
+
 	function translate(text, targetLang, engine, callback) {
+		text = _normalizeText(text)
+		if (!text || text.length === 0) {
+			callback({ error: "Nothing to translate." })
+			return
+		}
 		// Build the fallback chain: primary engine first, then remaining free engines
 		var chain = [engine]
 		for (var i = 0; i < _fallbackEngines.length; i++) {
