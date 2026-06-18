@@ -62,13 +62,49 @@ PluginComponent {
 			SelectionReader { id: selectionReader }
 			TranslationEngine { id: translationEngine }
 
-			function doTranslate(text) {
+			// Curated target-language options (label shown in dropdown, value persisted)
+			property var _languages: [
+				{ label: "中文 (简体)", value: "zh-CN" },
+				{ label: "中文 (繁體)", value: "zh-TW" },
+				{ label: "English", value: "en" },
+				{ label: "日本語", value: "ja" },
+				{ label: "한국어", value: "ko" },
+				{ label: "Français", value: "fr" },
+				{ label: "Deutsch", value: "de" },
+				{ label: "Español", value: "es" },
+				{ label: "Português", value: "pt" },
+				{ label: "Italiano", value: "it" },
+				{ label: "Русский", value: "ru" },
+				{ label: "العربية", value: "ar" },
+				{ label: "हिन्दी", value: "hi" }
+			]
+
+			readonly property var _langOptions: {
+				var a = []
+				for (var i = 0; i < _languages.length; i++) a.push(_languages[i].label)
+				return a
+			}
+
+			function _langLabelFor(code) {
+				for (var i = 0; i < _languages.length; i++)
+					if (_languages[i].value === code) return _languages[i].label
+				return code  // custom code from settings → show raw
+			}
+
+			function _langCodeFor(label) {
+				for (var i = 0; i < _languages.length; i++)
+					if (_languages[i].label === label) return _languages[i].value
+				return label
+			}
+
+			function doTranslate(text, lang) {
 				if (!text || text.length === 0) return
+				var target = lang || popout.targetLang
 				popout.translating = true
 				popout.errorText = ""
 				popout.resultText = ""
 				popout.usedEngine = ""
-				translationEngine.translate(text, popout.targetLang, popout.engine, function(res) {
+				translationEngine.translate(text, target, popout.engine, function(res) {
 					popout.translating = false
 					if (res.error) {
 						popout.errorText = res.error
@@ -77,6 +113,15 @@ PluginComponent {
 						popout.usedEngine = res.engine || ""
 					}
 				})
+			}
+
+			// Persist a new target language and re-translate the current source immediately
+			// (don't wait for the pluginData round-trip, which would use the old lang).
+			function setTargetLang(code) {
+				if (pluginService && pluginId && pluginService.savePluginData)
+					pluginService.savePluginData(pluginId, "targetLang", code)
+				var t = inputArea.text.trim()
+				if (t.length > 0) popout.doTranslate(t, code)
 			}
 
 			Timer {
@@ -106,7 +151,7 @@ PluginComponent {
 						// Header row
 						Item {
 							width: parent.width
-							height: 20
+							height: 40
 
 							StyledText {
 								anchors.left: parent.left
@@ -138,7 +183,7 @@ PluginComponent {
 						// Input area
 						StyledRect {
 							width: parent.width
-							height: parent.height - 24
+							height: parent.height - 44
 							radius: Theme.cornerRadius
 							color: Theme.surfaceContainerHigh
 							border.width: 1
@@ -182,15 +227,20 @@ PluginComponent {
 						// Header row
 						Item {
 							width: parent.width
-							height: 20
+							height: 40
 
-							StyledText {
+							DankDropdown {
 								anchors.left: parent.left
 								anchors.verticalCenter: parent.verticalCenter
-								text: "Translation"
-								color: Theme.primary
-								font.pixelSize: Theme.fontSizeSmall
-								font.weight: Font.DemiBold
+								compactMode: true
+								dropdownWidth: 160
+								// Popout is ~360px tall and the dropdown sits near its top; an
+								// uncapped list (~376px) makes DankDropdown flip the popup upward
+								// off-screen. Cap it so the popup opens downward and stays visible.
+								maxPopupHeight: 280
+								options: popout._langOptions
+								currentValue: popout._langLabelFor(popout.targetLang)
+								onValueChanged: label => popout.setTargetLang(popout._langCodeFor(label))
 							}
 
 							// Engine indicator (shown when fallback was used)
@@ -227,7 +277,7 @@ PluginComponent {
 						// Result area
 						StyledRect {
 							width: parent.width
-							height: parent.height - 24
+							height: parent.height - 44
 							radius: Theme.cornerRadius
 							color: Theme.surfaceContainerHigh
 							border.width: 1

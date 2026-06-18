@@ -16,7 +16,9 @@ Select text on screen, click the translate icon in your bar, and get a side-by-s
 - **Debounced auto-translate** — 500ms debounce, translates as you type
 - **One-click copy** — copy buttons for both source text and translation result
 - **Multi-engine** — Google, DeepL, Bing, Yandex, Apertium (via translate-shell)
-- **Configurable** — target language and engine, set once in DMS plugin settings
+- **Multi-paragraph aware** — soft-wrapped lines are joined so paragraphs translate as coherent sentences; blank-line paragraph breaks are preserved
+- **Quick language switch** — pick the target language from a dropdown in the popout; changes persist and re-translate instantly
+- **Configurable** — target language (popout dropdown or settings) and engine (settings)
 - **Theme-aware** — uses native DMS theme colors, adapts to light/dark mode
 - **Keyboard shortcut** — open via `dms ipc call widget toggle glance`
 
@@ -55,6 +57,8 @@ Open plugin settings in DMS (click the gear icon on the Glance widget):
 | Target Language | `zh-CN` | BCP-47 language code (ja, en, de, fr, ko...) |
 | Translation Engine | `google` | google, deepl, bing, yandex, apertium |
 
+> 💡 You can also switch the **target language on the fly** from the dropdown in the popout's Translation header — no need to open settings. It offers common languages and remembers your choice; custom codes can still be typed in settings.
+
 ### Keyboard Shortcut
 
 Add to your niri config (`~/.config/niri/config.kdl`):
@@ -77,6 +81,10 @@ Replace `Mod+T` with your preferred shortcut.
 That's it — the popout opens with your selection already translated. No copy-paste, no context switching.
 
 > 💡 You can also type or paste text directly into the source field. Translation updates automatically as you edit.
+
+> 🌐 Switch the target language from the dropdown in the Translation header — it re-translates instantly and remembers your choice.
+
+> 📄 Copying multi-paragraph text? Soft-wrapped lines are joined automatically so sentences stay coherent; blank-line paragraph breaks are preserved.
 
 > 📋 Click the copy icon next to either column to copy that text.
 

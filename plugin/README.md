@@ -7,6 +7,8 @@ One-click text translation for your DankMaterialShell bar. Select any text on sc
 - **Auto-translate selection**: Opens with your highlighted text already translated
 - **Manual input**: Type or paste any text to translate
 - **Multi-engine**: Google (default), DeepL, Bing, Yandex, Apertium
+- **Multi-paragraph aware**: Soft-wrapped lines are joined so paragraphs translate coherently; blank-line paragraph breaks are preserved
+- **Quick language switch**: Pick the target language from the popout dropdown (persists and re-translates instantly)
 - **Configurable target language**: Defaults to Chinese (zh-CN), supports any BCP-47 code
 - **Copy result**: One-click copy translation to clipboard
 - **Keyboard shortcut**: Bind via `dms ipc call widget toggle glance`
@@ -39,6 +41,8 @@ Open plugin settings in DMS:
 |---------|---------|---------|
 | Target Language | zh-CN | Any BCP-47 code (ja, en, de, fr, ko...) |
 | Translation Engine | google | google, deepl, bing, yandex, apertium |
+
+> 💡 The target language can also be switched on the fly from the dropdown in the popout's Translation header — no need to open settings.
 
 ### Keyboard Shortcut (niri)
 
