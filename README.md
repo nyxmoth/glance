@@ -99,10 +99,8 @@ glance/
 │   ├── SelectionReader.qml   # Primary selection reader
 │   ├── TranslationEngine.qml # translate-shell wrapper
 │   └── README.md             # Plugin-level docs
-├── docs/
-│   ├── prd/                  # Product requirements
-│   └── adr/                  # Architecture decisions
-└── CONTEXT.md                # Project context for AI agents
+└── docs/
+    └── screenshot.png        # README image
 ```
 
 ## License

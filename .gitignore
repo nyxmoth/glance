@@ -4,3 +4,8 @@
 skills-lock.json
 .agents/
 .claude/
+
+# Internal docs — kept local, not published to the registry repo
+docs/prd/
+docs/adr/
+CONTEXT.md
