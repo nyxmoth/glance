@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
 	id: root
@@ -31,13 +32,13 @@ PluginComponent {
 	}
 
 	horizontalBarPill: Component {
-		DankIcon {
+		DIcon {
 			name: "translate"
 			color: Theme.primary
 		}
 	}
 	verticalBarPill: Component {
-		DankIcon {
+		DIcon {
 			name: "translate"
 			color: Theme.primary
 			anchors.horizontalCenter: parent.horizontalCenter
@@ -162,7 +163,7 @@ PluginComponent {
 								font.weight: Font.DemiBold
 							}
 
-							DankIcon {
+							DIcon {
 								anchors.right: parent.right
 								anchors.verticalCenter: parent.verticalCenter
 								name: "content_copy"
@@ -229,13 +230,13 @@ PluginComponent {
 							width: parent.width
 							height: 40
 
-							DankDropdown {
+							DDropdown {
 								anchors.left: parent.left
 								anchors.verticalCenter: parent.verticalCenter
 								compactMode: true
 								dropdownWidth: 160
 								// Popout is ~360px tall and the dropdown sits near its top; an
-								// uncapped list (~376px) makes DankDropdown flip the popup upward
+								// uncapped list (~376px) makes DDropdown flip the popup upward
 								// off-screen. Cap it so the popup opens downward and stays visible.
 								maxPopupHeight: 280
 								options: popout._langOptions
@@ -254,7 +255,7 @@ PluginComponent {
 								visible: popout.usedEngine.length > 0 && popout.usedEngine !== popout.engine && popout.resultText.length > 0
 							}
 
-							DankIcon {
+							DIcon {
 								id: resultCopyIcon
 								anchors.right: parent.right
 								anchors.verticalCenter: parent.verticalCenter
